@@ -31,7 +31,7 @@ data_in ──► FIR filter ──► async FIFO ───┼──► UART tra
 | Block | What it does |
 |---|---|
 | [`fir_4tap`](src/fir_4tap.v) | Weighted sum of the last 4 samples (coefficients 1, 2, 3, 4) in a 2-stage pipeline, using only shifts and adders |
-| [`power_controller`](src/power_controller.v) | Counts 10 idle cycles, then turns off the FIR clock through `altclkctrl` |
+| [`power_controller`](src/power_controller.v) | Counts 10 idle cycles, then turns off the FIR clock |
 | [`async_fifo_top`](src/async_fifo_top.v) | 16-word FIFO between the two clocks: Gray-code pointers, full and empty flags |
 | [`sync_2ff`](src/sync_2ff.v) | Two-flop synchronizer that carries each pointer into the other clock domain |
 | [`uart_tx_16bit`](src/uart_tx_16bit.v) | Sends each 16-bit result at 9600 baud: start bit, 16 data bits, stop bit |
